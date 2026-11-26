@@ -136,7 +136,7 @@ La web y la app del personal van en Vercel y el backend en Render. Los pasos est
 | La app de escritorio se cierra sola al abrirla desde la terminal de VS Code | La terminal define `ELECTRON_RUN_AS_NODE`. `npm start` y `npm run abrir` ya la quitan: no lances Electron a mano |
 | La ventana dice "Falta la interfaz compilada" | Ejecuta `npm run compilar` en `escritorio/`, o abre con `npm start` |
 | "Falta la conexión a la base de datos" | `MONGO_URI` está vacío: escríbela en `config.env` (ver sección 4) |
-| "No se pudo conectar con la base de datos" | Revisa internet; en Atlas, Network Access, que la IP de este PC esté permitida; y `MONGO_URI` en `config.env` |
+| "No se pudo conectar con la base de datos" | Revisa internet; en Atlas, Network Access, que la IP de este PC esté permitida; y `MONGO_URI` en `config.env`. Si el detalle dice `queryTxt ETIMEOUT` o `ESERVFAIL`, es el DNS de la red: el programa ya prueba solo con DNS públicos; si sigue, cambia de red o pon 8.8.8.8 como DNS |
 | "El puerto ya está en uso" | Hay otra copia abierta o el contenedor `salon`. Ciérralo, o cambia `PORT` en `config.env` |
 | Los celulares cargan la app, pero no llega nada en vivo | Es el Origin del WebSocket. La app de escritorio agrega sola las IPs del PC. Con Docker, define `SALON_ORIGENES` con la IP. Con el backend a mano, agrega `http://<IP>:5174` a `WS_ORIGINS` en `backend/.env` y reinicia |
 | El login con Google falla en `localhost:5173` | Falta agregar ese origen al cliente OAuth en Google Cloud Console |

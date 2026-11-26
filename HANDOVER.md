@@ -29,6 +29,10 @@ Relevo de trabajo entre sesiones y entre asistentes (cualquier modelo). Lee esto
 
 El detalle de cada fase (archivos, endpoints y pruebas) está más abajo, en "Qué hace cada fase".
 
+**2026-11-26, web de clientes:** WhatsApp 302 365 4948 en pie, mapa, contacto y pago (`LOCAL.whatsapp`, `enlaceWhatsapp`). El pago explica cada método y, al confirmar, lleva a la página nueva `/pedidos/:id` (seguimiento en vivo por WebSocket, con consulta cada 30 s de respaldo). Mis pedidos tiene columna de estado y enlaza al seguimiento; se quitaron el modal de detalle y la página huérfana `/pedido-exitoso`. Revisado con la API simulada a 1280 y 390 px. Pendiente: probar el WebSocket contra un backend real y el número de WhatsApp en producción.
+
+**2026-11-26, Mis pedidos en vivo:** la lista del perfil muestra el estado de cada pedido sin abrir el detalle ("En curso" con progreso y acciones, "Anteriores" en filas); comparte el WebSocket con el seguimiento (`useAvisosPedidos`) y `GET /pedidos/mis-pedidos` ahora puebla pago y domiciliario. Revisado con la API simulada a 1280 y 390 px.
+
 ## Decisiones ya tomadas por la persona (no volver a preguntar)
 
 - **Chat:** camino gratuito. Se mejoran las reglas (varias respuestas por tema, charla corta, sugerencias); sin IA de pago.
@@ -55,7 +59,7 @@ El detalle de cada fase (archivos, endpoints y pruebas) está más abajo, en "Qu
 | 5 | `backend/src/models/Imagen.js`, `services/imagenes.js`, `controllers/imagenController.js`, `routes/admin/imagenes.js` | `POST /api/admin/imagenes` (cuerpo binario, tope 1 MB, tipo leído de los bytes) y `GET /api/imagenes/:id` (público). Al cambiar la foto de un plato se borra la anterior si nadie la usa |
 | 5 | `frontend/src/pages/admin/AdminMenu.jsx`, `utils/imagenes.js`, `services/menuService.js`; `personal/src/pages/admin/Platos.jsx`, `lib/imagenes.js` | "Subir desde el computador" con vista previa; se reduce a WebP (1200 px) en el navegador. La web resuelve `/api/imagenes/…` contra el origen del backend en `listarProductos` |
 | 6 | `backend/src/models/Factura.js`, `services/facturas.js`, `controllers/facturaController.js`, `routes/facturaRoutes.js` | Consecutivo `BC-000001`, PDF con `pdfkit` (se arma al pedirlo, no se guarda), envío por la API de Resend. `GET /api/facturas`, `GET /api/facturas/pendientes`, `POST /api/facturas`, `POST /api/facturas/:id/enviar`, `GET /api/facturas/:id/pdf` (solo admin) |
-| 6 | `services/pedidos.js#aplicarEstado` | Emite y envía al pasar a `entregado` con pago aprobado por transferencia |
+| 6 | `services/pedidos.js#aplicarEstado` | Emite y envía al pasar a `entregado`, con cualquier método y estado de pago (decisión del dueño, 2026-11-26) |
 | 6 | `frontend/src/pages/admin/AdminFacturas.jsx`, `api/api.js` (`descargar`) | Lista, ver PDF, generar (pedidos entregados sin comprobante) y reenviar |
 | 7 | `backend/src/data/intenciones.js`, `services/chatbot.js`, `models/ChatIntent.js` (`sugerencias`), `controllers/chatController.js` | Varias respuestas por tema sin repetir la última; la charla cede ante una pregunta y devuelve el saludo; temas nuevos `como_estas`, `ayuda` y `recomendacion` (`{recomendacion}`); la respuesta trae `sugerencias` (las del tema o lo que el texto pide entre « ») |
 | 7 | `frontend/src/components/ChatBox.jsx`, `services/chatService.js` | Botones de sugerencia después de cada respuesta; manda `anterior` para no repetir sin sesión |

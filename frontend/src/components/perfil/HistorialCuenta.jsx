@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { codigoCorto as codigoPedido, formatearFecha, formatearPrecio } from "../../utils/formato";
+import { formatearFecha } from "../../utils/formato";
 
 // "Confirmada" -> "confirmada": define el color de la etiqueta de estado.
 const claseEstado = (estado) => String(estado || "").toLowerCase().replace(/[^a-z]+/g, "-");
@@ -10,55 +10,6 @@ const EncabezadoHistorial = ({ id, titulo, subtitulo }) => (
     <p className="perfil-subtitle">{subtitulo}</p>
   </>
 );
-
-export function HistorialPedidos({ pedidos, cargando, error, onVerDetalle }) {
-  return (
-    <section className="perfil-card perfil-history" aria-labelledby="pedidos-title">
-      <EncabezadoHistorial id="pedidos-title" titulo="Mis pedidos" subtitulo="Consulta tus pedidos anteriores y sus detalles." />
-      {error && <p className="aviso aviso--error" role="alert">{error}</p>}
-      {cargando ? (
-        <p className="perfil-history-status" role="status">Cargando tus pedidos...</p>
-      ) : error ? null : pedidos.length === 0 ? (
-        <p className="perfil-history-status">Todavía no tienes pedidos.</p>
-      ) : (
-        <div className="perfil-table-wrap">
-          <table className="perfil-orders-table">
-            <thead>
-              <tr>
-                <th>Número del pedido</th>
-                <th>Detalles del pedido</th>
-                <th>Dirección</th>
-                <th>Valor total</th>
-                <th><span className="visually-hidden">Acciones</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {pedidos.map((pedido) => (
-                <tr key={pedido._id}>
-                  <td data-label="Número del pedido">{codigoPedido(pedido._id)}</td>
-                  <td data-label="Detalles del pedido">
-                    {(pedido.items || []).map((item) => `${item.cantidad}× ${item.nombre}`).join(", ")}
-                  </td>
-                  <td data-label="Dirección">{pedido.direccion_pedido || "No especificada"}</td>
-                  <td data-label="Valor total">{formatearPrecio(pedido.total)}</td>
-                  <td data-label="Acciones">
-                    <button
-                      type="button"
-                      className="perfil-detail-link"
-                      onClick={() => onVerDetalle(pedido)}
-                    >
-                      Detalles
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
-  );
-}
 
 function FilaReserva({ reserva, onCancelar, cancelandoId, onEditar, guardandoId }) {
   const [editando, setEditando] = useState(false);

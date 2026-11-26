@@ -45,7 +45,10 @@ const emitir = async (pedidoId) => {
   }
   const [cliente, pago] = await Promise.all([
     User.findById(pedido.usuario_id).select("nombre correo direccion celular").lean(),
-    Payment.findOne({ pedido_id: pedido._id, estado: "aprobado" }).lean(),
+    // El método sale del pago aprobado; si no hay, del último intento, para que un
+    // pedido en efectivo (cobrado al entregar, sin aprobar) muestre cómo se pagó.
+    Payment.findOne({ pedido_id: pedido._id, estado: "aprobado" }).lean()
+      .then((aprobado) => aprobado ?? Payment.findOne({ pedido_id: pedido._id }).sort({ createdAt: -1, _id: -1 }).lean()),
   ]);
 
   try {
@@ -284,15 +287,15 @@ const enviar = async (factura) => {
 };
 
 /**
- * Al entregarse un pedido pagado por transferencia (con el pago aprobado), se
- * emite su comprobante y se envía. Los demás se generan a mano desde el panel.
+ * Todo pedido web que llega a entregado recibe su comprobante por correo, sea
+ * cual sea el método o el estado del pago: es el comprobante de lo entregado,
+ * no una factura ante la DIAN. El panel queda para los pedidos entregados antes
+ * de esta regla y para reenviar.
  *
  * Nunca lanza: el pedido ya quedó entregado y eso no se deshace por un correo.
  */
 const facturarAlEntregar = async (pedido) => {
   try {
-    const pagado = await Payment.exists({ pedido_id: pedido._id, estado: "aprobado", metodo: "transferencia" });
-    if (!pagado) return null;
     return await enviar(await emitir(pedido._id));
   } catch (error) {
     console.error(`No se pudo facturar el pedido ${codigoCorto(pedido._id)}:`, error.message);

@@ -1,0 +1,293 @@
+/* Seguimiento de un pedido: línea de pasos, pago y entrega. */
+
+.seg-main {
+  min-height: calc(100svh - var(--nav-alto));
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+  background-color: var(--crema);
+}
+
+.seg-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 54rem;
+}
+
+.seg-titulo {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.seg-subtitulo {
+  margin-bottom: 0.9rem;
+  font-size: 1.3rem;
+}
+
+.seg-fecha {
+  margin: 0.2rem 0 0;
+  color: var(--tinta-suave);
+}
+
+/* --- Aviso al llegar desde el pago --- */
+
+.seg-bienvenida {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--salvia-fondo);
+  border: 1px solid var(--salvia);
+  border-radius: var(--radio-m);
+}
+
+.seg-bienvenida h2 {
+  font-size: 1.4rem;
+  color: var(--salvia);
+}
+
+.seg-bienvenida p {
+  margin: 0;
+  color: var(--tinta);
+}
+
+/* --- Cabecera --- */
+
+.seg-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.seg-tiempo,
+.seg-vivo {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.seg-vivo {
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.seg-vivo-punto {
+  width: 8px;
+  height: 8px;
+  background-color: var(--tinta-tenue);
+  border-radius: 50%;
+}
+
+.seg-vivo-punto--activo {
+  background-color: var(--salvia);
+}
+
+/* --- Pasos --- */
+
+.seg-pasos {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seg-paso {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding-bottom: 1.2rem;
+  color: var(--tinta-tenue);
+}
+
+.seg-paso:last-child {
+  padding-bottom: 0;
+}
+
+/* La línea que une un paso con el siguiente */
+.seg-paso:not(:last-child)::before {
+  position: absolute;
+  top: 2rem;
+  bottom: 0.2rem;
+  left: 0.95rem;
+  width: 2px;
+  content: "";
+  background-color: var(--linea);
+}
+
+.seg-paso--hecho:not(:last-child)::before {
+  background-color: var(--salvia);
+}
+
+.seg-paso-marca {
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: var(--crema);
+  border: 2px solid var(--linea);
+  border-radius: 50%;
+}
+
+.seg-paso-texto {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.2rem;
+}
+
+.seg-paso-texto span {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.seg-paso--hecho {
+  color: var(--tinta);
+}
+
+.seg-paso--hecho .seg-paso-marca {
+  color: #fff;
+  background-color: var(--salvia);
+  border-color: var(--salvia);
+}
+
+.seg-paso--actual {
+  color: var(--espresso);
+}
+
+.seg-paso--actual .seg-paso-marca {
+  color: var(--espresso);
+  background-color: var(--yema);
+  border-color: var(--caramelo);
+}
+
+.seg-cancelado {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* --- Bloques de detalle --- */
+
+.seg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.seg-bloque {
+  padding: 1.4rem;
+}
+
+.seg-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seg-items li {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--linea);
+  font-variant-numeric: tabular-nums;
+}
+
+.seg-items .seg-total {
+  border-bottom: 0;
+  color: var(--espresso);
+}
+
+.seg-datos {
+  margin: 0;
+}
+
+.seg-datos div {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.seg-datos div:last-child {
+  border-bottom: 0;
+}
+
+.seg-datos dt {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.seg-datos dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* --- Acciones --- */
+
+.seg-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.seg-confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.1rem 1.3rem;
+}
+
+.seg-confirmar p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.seg-vacio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+/* --- Carga --- */
+
+.seg-esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.seg-esqueleto-titulo {
+  width: 60%;
+  height: 2.5rem;
+  border-radius: var(--radio-s);
+}
+
+.seg-esqueleto-bloque {
+  height: 8rem;
+  border-radius: var(--radio-m);
+}
+
+@media (max-width: 700px) {
+  .seg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seg-acciones > .boton {
+    flex: 1 1 100%;
+  }
+}

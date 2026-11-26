@@ -290,129 +290,23 @@
   background-color: #fdf1d2;
 }
 
-.perfil-estado--cancelada {
+.perfil-estado--cancelada,
+.perfil-estado--cancelado {
   color: var(--error);
   background-color: var(--error-fondo);
 }
 
-/* --- Detalle de un pedido --- */
-
-@keyframes perfil-velo {
-  from {
-    opacity: 0;
-  }
+/* Estados de un pedido web */
+.perfil-estado--confirmado,
+.perfil-estado--entregado {
+  color: var(--salvia);
+  background-color: var(--salvia-fondo);
 }
 
-@keyframes perfil-modal {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.97);
-  }
-}
-
-.perfil-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  background: rgba(36, 16, 3, 0.5);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  animation: perfil-velo var(--medio) ease both;
-}
-
-.perfil-order-modal {
-  width: 100%;
-  max-width: 32rem;
-  max-height: calc(100dvh - 2.5rem);
-  padding: clamp(1.5rem, 4vw, 2rem);
-  overflow-y: auto;
-  background-color: var(--crema-alta);
-  border-radius: var(--radio-l);
-  box-shadow: var(--sombra-2);
-  animation: perfil-modal 0.4s var(--curva) both;
-}
-
-.perfil-modal-header {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-}
-
-.perfil-modal-header .perfil-title {
-  font-size: 1.6rem;
-}
-
-.perfil-modal-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  color: var(--tinta-suave);
-  background: none;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color var(--rapido) ease, color var(--rapido) ease;
-}
-
-.perfil-modal-close:hover {
+.perfil-estado--preparando,
+.perfil-estado--en-camino {
   color: var(--espresso);
-  background-color: var(--mantequilla);
-}
-
-.perfil-order-meta div {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: space-between;
-  padding-block: 0.6rem;
-  border-bottom: 1px solid var(--linea);
-}
-
-.perfil-order-meta dt {
-  flex-shrink: 0;
-  color: var(--tinta-suave);
-}
-
-.perfil-order-meta dd {
-  text-align: right;
-}
-
-.perfil-order-meta dd::first-letter {
-  text-transform: uppercase;
-}
-
-.perfil-order-items {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
-  padding: 1.1rem 1.2rem;
-  list-style: none;
-  background-color: var(--mantequilla);
-  border-radius: var(--radio-m);
-}
-
-.perfil-order-items li {
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  font-variant-numeric: tabular-nums;
-}
-
-.perfil-order-total {
-  margin-top: 0.3rem;
-  padding-top: 0.75rem;
-  font-size: 1.0625rem;
-  color: var(--espresso);
-  border-top: 1px solid rgba(57, 25, 3, 0.18);
+  background-color: var(--yema);
 }
 
 /* --- Tableta y celular --- */

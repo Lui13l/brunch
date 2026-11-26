@@ -129,6 +129,8 @@ export async function arrancar({ rutaConfig, raizBackend, directorioInterfaz, en
 
   // No se usa config/database.js: llama a process.exit(1) si falla y cerraría Electron sin explicar nada.
   try {
+    // Si el DNS de la red no resuelve Atlas, pasa a DNS públicos antes de conectar.
+    await requerir("./src/config/dnsAtlas.js").asegurarDnsAtlas(process.env.MONGO_URI);
     await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 });
   } catch (error) {
     const detalle = String(error?.message ?? error).trim().split("\n").pop();

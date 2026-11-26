@@ -2,9 +2,18 @@
 
 export const LOCAL = {
   direccion: "Calle del Sabor 123, Ciudad del Brunch",
-  telefono: "+57 000 000 0000",
+  telefono: "+57 302 365 4948",
+  // Mismo número del teléfono, en el formato que pide wa.me (sin + ni espacios).
+  whatsapp: "573023654948",
   ciudad: "Neiva",
 };
+
+// Lo que tarda un domicilio, para mostrarlo igual al pedir y al seguirlo.
+export const TIEMPO_ESTIMADO = "30 – 45 min";
+
+/** Enlace para escribir al local por WhatsApp, con un mensaje ya escrito si se da. */
+export const enlaceWhatsapp = (mensaje) =>
+  `https://wa.me/${LOCAL.whatsapp}${mensaje ? `?text=${encodeURIComponent(mensaje)}` : ""}`;
 
 // Horas en formato 24 h, hora de Colombia. Los festivos se atienden con el
 // horario del fin de semana (el backend aplica la misma regla a las reservas).

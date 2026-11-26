@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { asegurarDnsAtlas } = require("./dnsAtlas");
 
 // Traduce los errores de conexión más comunes a una explicación con la solución.
 const explicarError = (error, uri) => {
@@ -29,6 +30,7 @@ const connectDB = async () => {
 
     try {
         if (!uri) throw new Error("MONGO_URI no está definida");
+        await asegurarDnsAtlas(uri);
         await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
 
         const { host, name } = mongoose.connection;

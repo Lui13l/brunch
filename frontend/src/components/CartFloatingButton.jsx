@@ -8,7 +8,9 @@ const CartFloatingButton = () => {
   const { pathname } = useLocation();
 
   // En la página de pago el resumen ya está a la vista y el botón taparía "Confirmar pedido".
-  if (pathname === "/checkout") return null;
+  // En /perfil y /pedidos/… en celular tapaban las tarjetas de los pedidos, y
+  // esas páginas ya tienen su botón de WhatsApp.
+  if (pathname === "/checkout" || pathname === "/perfil" || pathname.startsWith("/pedidos/")) return null;
 
   return (
     <button

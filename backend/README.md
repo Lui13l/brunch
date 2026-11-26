@@ -105,7 +105,7 @@ Todas las rutas empiezan por `/api`. Las respuestas incluyen `id` además de `_i
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
 | POST | `/pedidos` | Usuario | `{items: [{menu_item_id, cantidad}], direccion_pedido?, observaciones?, fecha_programada?}`. Precios y total se calculan en el servidor |
-| GET | `/pedidos/mis-pedidos` | Usuario | Pedidos propios |
+| GET | `/pedidos/mis-pedidos` | Usuario | Pedidos propios, con `pago_id` (método, estado, referencia) y `domiciliario_id` (nombre, apellido) poblados |
 | GET | `/pedidos` | Admin | Todos (`?estado=`, `?usuario_id=`, `?domiciliario_id=`) |
 | GET | `/pedidos/:id` | Dueño / admin | Detalle con pago y domiciliario |
 | PATCH | `/pedidos/:id/cancelar` | Dueño / admin | Solo si está `pendiente` o `confirmado` |
@@ -138,7 +138,7 @@ Flujo de estados (`Order.TRANSICIONES`): `pendiente → confirmado → preparand
 | GET | `/facturas/:id/pdf` | El PDF (`application/pdf`) |
 
 - Es un comprobante del pedido, **no una factura electrónica ante la DIAN**.
-- Al pasar un pedido a `entregado` con un pago por transferencia aprobado, el comprobante se emite y se envía solo. Los demás se generan desde el panel.
+- Todo pedido que pasa a `entregado` recibe su comprobante por correo, sea cual sea el método o el estado del pago. El panel genera y reenvía los de pedidos entregados antes sin comprobante.
 - El comprobante guarda una copia de los platos, el total y los datos del cliente; el PDF se arma con eso cada vez que se pide (`pdfkit`), así que no cambia si luego se edita la carta.
 - El correo sale por Gmail (SMTP con `nodemailer` y una contraseña de aplicación; no necesita dominio) o por la API de Resend (necesita un dominio verificado: sin él solo entrega al correo de su propia cuenta). Si están configurados los dos, se usa Gmail. Si falla o no hay ninguno, el pedido queda entregado igual y el motivo se ve en `envio.detalle`.
 

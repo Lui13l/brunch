@@ -54,7 +54,7 @@ const aplicarEstado = async (pedido, estado, usuarioId) => {
   if (estado === "entregado" || estado === "cancelado") await liberarDomiciliario(actualizado);
   // Un pedido cancelado deja de contar en la caja aunque su pago estuviera aprobado.
   if (estado === "cancelado") publicarCaja();
-  // Pagado por transferencia y entregado: sale su comprobante por correo.
+  // Entregado: sale su comprobante por correo, con cualquier método de pago.
   if (estado === "entregado") await facturarAlEntregar(actualizado);
 
   // Avisos, ya con todo guardado.

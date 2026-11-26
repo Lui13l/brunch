@@ -419,3 +419,10 @@ video {
     scroll-behavior: auto !important;
   }
 }
+
+/* Enlace a WhatsApp con su icono, en el pie, el mapa y la página de pedido. */
+.enlace-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

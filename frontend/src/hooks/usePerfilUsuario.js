@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import useMisPedidos from "./useMisPedidos";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { usePantallaCarga } from "../context/CargaContext";
 import { actualizarPerfil } from "../services/usuarioService";
-import { misPedidos, obtenerPedido } from "../services/pedidosService";
 import { actualizarReserva, cancelarReserva, misReservas } from "../services/reservasService";
 
 const FORMULARIO_INICIAL = (user) => ({
@@ -15,7 +15,10 @@ const FORMULARIO_INICIAL = (user) => ({
 });
 
 export default function usePerfilUsuario() {
-  const [seccion, setSeccion] = useState("perfil");
+  // El seguimiento de un pedido vuelve aquí con ?seccion=pedidos.
+  const [parametros] = useSearchParams();
+  const [seccion, setSeccion] = useState(() =>
+    ["pedidos", "reservas"].includes(parametros.get("seccion")) ? parametros.get("seccion") : "perfil");
   const { user, setUser, logout } = useAuth();
   const navigate = useNavigate();
   const { cubrir } = usePantallaCarga();
@@ -24,34 +27,15 @@ export default function usePerfilUsuario() {
   const [mensaje, setMensaje] = useState("");
   const [guardando, setGuardando] = useState(false);
   const [cerrandoSesion, setCerrandoSesion] = useState(false);
-  const [pedidos, setPedidos] = useState([]);
-  const [cargandoPedidos, setCargandoPedidos] = useState(false);
-  const [errorPedidos, setErrorPedidos] = useState("");
+  const listaPedidos = useMisPedidos(seccion === "pedidos");
   const [reservas, setReservas] = useState([]);
   const [cargandoReservas, setCargandoReservas] = useState(false);
   const [errorReservas, setErrorReservas] = useState("");
   const [reservaCancelandoId, setReservaCancelandoId] = useState(null);
   const [reservaGuardandoId, setReservaGuardandoId] = useState(null);
-  const [pedidoSeleccionado, setPedidoSeleccionado] = useState(null);
-  const [cargandoDetalle, setCargandoDetalle] = useState(false);
-  const [errorDetalle, setErrorDetalle] = useState("");
-  const solicitudDetalle = useRef(0);
 
   useEffect(() => {
     let activo = true;
-
-    const cargarPedidos = async () => {
-      setCargandoPedidos(true);
-      setErrorPedidos("");
-      try {
-        const resultado = await misPedidos();
-        if (activo) setPedidos(resultado);
-      } catch (err) {
-        if (activo) setErrorPedidos(err.message);
-      } finally {
-        if (activo) setCargandoPedidos(false);
-      }
-    };
 
     const cargarReservas = async () => {
       setCargandoReservas(true);
@@ -66,7 +50,6 @@ export default function usePerfilUsuario() {
       }
     };
 
-    if (seccion === "pedidos") cargarPedidos();
     if (seccion === "reservas") cargarReservas();
 
     return () => {
@@ -126,28 +109,6 @@ export default function usePerfilUsuario() {
     }
   };
 
-  const abrirDetallePedido = async (pedido) => {
-    const solicitudActual = ++solicitudDetalle.current;
-    setPedidoSeleccionado(pedido);
-    setCargandoDetalle(true);
-    setErrorDetalle("");
-    try {
-      const detalle = await obtenerPedido(pedido._id);
-      if (solicitudDetalle.current === solicitudActual) setPedidoSeleccionado(detalle);
-    } catch (err) {
-      if (solicitudDetalle.current === solicitudActual) setErrorDetalle(err.message);
-    } finally {
-      if (solicitudDetalle.current === solicitudActual) setCargandoDetalle(false);
-    }
-  };
-
-  const cerrarDetallePedido = () => {
-    solicitudDetalle.current += 1;
-    setPedidoSeleccionado(null);
-    setCargandoDetalle(false);
-    setErrorDetalle("");
-  };
-
   const cancelarReservaPerfil = async (reserva) => {
     const dia = reserva.dia?.slice(0, 10);
     if (!window.confirm(`¿Cancelar tu reserva del ${dia} a las ${reserva.hora}?`)) return;
@@ -191,9 +152,7 @@ export default function usePerfilUsuario() {
     guardando,
     cerrarSesion,
     cerrandoSesion,
-    pedidos,
-    cargandoPedidos,
-    errorPedidos,
+    listaPedidos,
     reservas,
     cargandoReservas,
     errorReservas,
@@ -201,10 +160,5 @@ export default function usePerfilUsuario() {
     cancelarReservaPerfil,
     reservaGuardandoId,
     editarReservaPerfil,
-    pedidoSeleccionado,
-    cargandoDetalle,
-    errorDetalle,
-    abrirDetallePedido,
-    cerrarDetallePedido,
   };
 }

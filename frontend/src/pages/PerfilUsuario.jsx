@@ -2,8 +2,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PerfilSidebar from "../components/perfil/PerfilSidebar";
 import PerfilForm from "../components/perfil/PerfilForm";
-import { HistorialPedidos, HistorialReservas } from "../components/perfil/HistorialCuenta";
-import DetallePedidoModal from "../components/perfil/DetallePedidoModal";
+import { HistorialReservas } from "../components/perfil/HistorialCuenta";
+import { HistorialPedidos } from "../components/perfil/HistorialPedidos";
 import usePerfilUsuario from "../hooks/usePerfilUsuario";
 import "./PerfilUsuario.css";
 
@@ -37,12 +37,7 @@ const PerfilUsuario = () => {
               />
             )}
             {cuenta.seccion === "pedidos" && (
-              <HistorialPedidos
-                pedidos={cuenta.pedidos}
-                cargando={cuenta.cargandoPedidos}
-                error={cuenta.errorPedidos}
-                onVerDetalle={cuenta.abrirDetallePedido}
-              />
+              <HistorialPedidos {...cuenta.listaPedidos} />
             )}
             {cuenta.seccion === "reservas" && (
               <HistorialReservas
@@ -58,12 +53,6 @@ const PerfilUsuario = () => {
           </section>
         </div>
       </main>
-      <DetallePedidoModal
-        pedido={cuenta.pedidoSeleccionado}
-        cargando={cuenta.cargandoDetalle}
-        error={cuenta.errorDetalle}
-        onCerrar={cuenta.cerrarDetallePedido}
-      />
       <Footer />
     </>
   );

@@ -164,88 +164,66 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Modal de confirmación --- */
+/* --- Explicación del método elegido --- */
 
-@keyframes aparecer-velo {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes aparecer-modal {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.96);
-  }
-}
-
-.checkout-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
+.checkout-pago-info {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  background: rgba(36, 16, 3, 0.55);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  animation: aparecer-velo var(--medio) ease both;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  font-size: 0.925rem;
+  color: var(--tinta-suave);
+  background-color: var(--mantequilla);
+  border-radius: var(--radio-m);
 }
 
-.checkout-modal {
-  width: 100%;
-  max-width: 26rem;
-  padding: clamp(1.75rem, 5vw, 2.5rem);
-  text-align: center;
-  background-color: var(--crema-alta);
-  border-radius: var(--radio-l);
-  box-shadow: var(--sombra-2);
-  animation: aparecer-modal 0.45s var(--curva) both;
+.checkout-pago-info p {
+  margin: 0;
 }
 
-.checkout-modal-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 68px;
-  height: 68px;
-  color: #fff;
-  background-color: var(--salvia);
-  border-radius: 50%;
-}
+/* --- Qué pasa después --- */
 
-.checkout-modal-title {
+.checkout-despues {
   margin-top: 1.25rem;
-  font-size: 1.75rem;
-}
-
-.checkout-modal-text {
-  margin-top: 0.4rem;
-  color: var(--tinta-suave);
-}
-
-.checkout-modal-datos {
-  margin-block: 1.5rem;
-  text-align: left;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--linea);
-}
-
-.checkout-modal-datos div {
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--linea);
-}
-
-.checkout-modal-datos dt {
+  font-size: 0.9rem;
   color: var(--tinta-suave);
 }
 
-.checkout-modal-datos dd {
+.checkout-despues-titulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.checkout-despues ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.checkout-despues li + li {
+  margin-top: 0.2rem;
+}
+
+.checkout-tiempo {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.6rem 0 0;
+  font-size: 0.925rem;
+  color: var(--tinta-suave);
+}
+
+.checkout-despues-ayuda {
+  margin: 0.9rem 0 0;
+}
+
+.checkout-despues-ayuda a {
   font-weight: 600;
-  text-align: right;
+  color: var(--caramelo);
 }
 
 @media (max-width: 900px) {

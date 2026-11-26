@@ -16,7 +16,7 @@ import Login from './pages/Login';
 import Reservas from './pages/Reservas';
 import ReservaExitosa from './pages/ReservaExitosa';
 import Checkout from './pages/Checkout';
-import PedidoExitoso from './pages/PedidoExitoso';
+import SeguimientoPedido from './pages/SeguimientoPedido';
 import PerfilUsuario from './pages/PerfilUsuario';
 import AdminRoute from './components/AdminRoute';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -64,7 +64,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            <Route path="/pedido-exitoso" element={<PedidoExitoso />} />
+            <Route
+              path="/pedidos/:id"
+              element={
+                <ProtectedRoute>
+                  <SeguimientoPedido />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/reservas"
               element={

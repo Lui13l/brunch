@@ -60,7 +60,12 @@ const crear = async (req, res) => {
 };
 
 const misPedidos = async (req, res) => {
-  const pedidos = await Order.find({ usuario_id: req.usuario._id }).sort({ createdAt: -1 });
+  // El pago y el domiciliario vienen poblados para que la lista del perfil muestre
+  // el estado del pago y quién lleva el pedido sin pedir cada detalle.
+  const pedidos = await Order.find({ usuario_id: req.usuario._id })
+    .populate("pago_id", "metodo estado referencia")
+    .populate("domiciliario_id", "nombre apellido")
+    .sort({ createdAt: -1 });
   res.json(pedidos);
 };
 

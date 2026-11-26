@@ -181,6 +181,7 @@ npm run e2e:limpiar                # comprueba que todo quedó en 0
 | Carrito → Pagar | Crea el pedido y el pago en el backend | Sí |
 | Reservar | Crea una reserva | Sí |
 | Contacto | Datos del local y chat con el asistente. Con sesión también responde sobre tus pedidos y puede crear, cambiar o cancelar reservas | No |
+| Seguimiento de pedido (`/pedidos/:id`) | Aparece al confirmar el pedido en el pago. Muestra los pasos (recibido, pago confirmado, preparando, en camino, entregado) en vivo, el pago, el domiciliario y permite cancelar mientras esté pendiente o confirmado, o escribir por WhatsApp. El pago explica cada método (efectivo, transferencia con comprobante por WhatsApp, tarjeta en puerta) | Sí |
 | Perfil | Datos de la cuenta, historial de pedidos y reservas. Las reservas pendientes o confirmadas se pueden editar o cancelar | Sí |
 | Ingresar | Login y registro | — |
 | Administración (`/admin`) | Panel del admin. Desde aquí se gestionan pedidos, menú, categorías, reservas, pagos, domiciliarios, usuarios y roles, chatbot y auditoría. El botón **Abrir comandas** abre la app del personal con la sesión ya iniciada | Solo admin |

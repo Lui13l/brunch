@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ChatBox from "../components/ChatBox";
 import PortadaPagina from "../components/PortadaPagina";
-import { HORARIO, LOCAL } from "../utils/horario";
+import { HORARIO, LOCAL, enlaceWhatsapp } from "../utils/horario";
 import brunchShop from "../assets/brunchshop.jpg";
 import "./ContactUs.css";
 
@@ -44,6 +44,10 @@ const ContactUs = () => {
               <li>
                 <Phone size={18} strokeWidth={1.8} aria-hidden="true" />
                 <a href={`tel:${LOCAL.telefono.replace(/\s/g, "")}`}>{LOCAL.telefono}</a>
+              </li>
+              <li>
+                <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
+                <a href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
               </li>
             </ul>
 

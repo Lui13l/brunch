@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SocialLinks from "./SocialLinks";
-import { HORARIO, LOCAL } from "../utils/horario";
+import { MessageCircle } from "lucide-react";
+import { HORARIO, LOCAL, enlaceWhatsapp } from "../utils/horario";
 import "./Footer.css";
 
 const Footer = () => {
@@ -46,6 +47,12 @@ const Footer = () => {
               <li>{LOCAL.direccion}</li>
               <li>
                 <a href={`tel:${LOCAL.telefono.replace(/\s/g, "")}`}>{LOCAL.telefono}</a>
+              </li>
+              <li>
+                <a href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer" className="enlace-whatsapp">
+                  <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
+                  Escríbenos por WhatsApp
+                </a>
               </li>
             </ul>
           </div>

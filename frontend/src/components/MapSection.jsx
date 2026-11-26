@@ -1,5 +1,5 @@
-import { MapPin, Clock, Phone, ArrowUpRight } from "lucide-react";
-import { HORARIO, LOCAL } from "../utils/horario";
+import { MapPin, Clock, Phone, ArrowUpRight, MessageCircle } from "lucide-react";
+import { HORARIO, LOCAL, enlaceWhatsapp } from "../utils/horario";
 import "./MapSection.css";
 
 // Mismo punto que muestra el mapa incrustado.
@@ -37,6 +37,11 @@ const MapSection = () => (
             </dt>
             <dd>
               <a href={`tel:${LOCAL.telefono.replace(/\s/g, "")}`}>{LOCAL.telefono}</a>
+              <br />
+              <a href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer" className="enlace-whatsapp">
+                <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
+                Escríbenos por WhatsApp
+              </a>
             </dd>
           </div>
         </dl>

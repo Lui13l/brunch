@@ -213,10 +213,28 @@ describe("Comprobantes de pedidos web", () => {
     expect(doc.items.map((i) => [i.nombre, i.cantidad, i.subtotal])).toEqual([["Huevos", 2, 40000], ["Café", 1, 5000]]);
   });
 
-  test("efectivo o sin pago no se factura solo: se genera desde el panel, una sola vez", async () => {
+  test("efectivo pendiente o sin pago también se factura al entregar, con su método", async () => {
+    const enEfectivo = await pedir();
+    // Pago en efectivo que queda pendiente (se cobra al entregar).
+    await api().post("/api/pagos").set(cliente()).send({ pedido_id: enEfectivo.id, metodo: "efectivo" });
+    await estado(enEfectivo.id, "confirmado");
+    for (const paso of ["preparando", "en_camino", "entregado"]) {
+      expect((await estado(enEfectivo.id, paso)).status).toBe(200);
+    }
+    const sinPago = await entregar(null);
+
+    const lista = await facturas();
+    expect(lista).toHaveLength(2);
+    expect(lista.find((f) => f.pedidoId === enEfectivo.id).metodoPago).toBe("efectivo");
+    expect(lista.find((f) => f.pedidoId === sinPago.id).metodoPago).toBe(null);
+  });
+
+  test("un entregado antiguo sin comprobante se genera desde el panel, una sola vez", async () => {
     const enEfectivo = await entregar("efectivo");
     const sinPago = await entregar(null);
-    expect(await facturas()).toHaveLength(0);
+    // Así estaban los pedidos entregados antes de la regla de facturar siempre.
+    await Factura.deleteMany({});
+    await Factura.Contador.deleteMany({});
 
     const pendientes = await api().get("/api/facturas/pendientes").set(admin());
     expect(pendientes.body.map((p) => p.pedidoId).sort()).toEqual([enEfectivo.id, sinPago.id].sort());

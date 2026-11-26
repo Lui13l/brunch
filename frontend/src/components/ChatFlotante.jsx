@@ -24,7 +24,14 @@ const ChatFlotante = () => {
     return () => window.removeEventListener("keydown", alPulsar);
   }, [abierto, setAbierto]);
 
-  if (pathname.startsWith("/admin") || SIN_CHAT.includes(pathname)) return null;
+  // En /perfil y /pedidos/… en celular tapaban las tarjetas de los pedidos, y
+  // esas páginas ya tienen su botón de WhatsApp.
+  if (
+    pathname.startsWith("/admin") ||
+    SIN_CHAT.includes(pathname) ||
+    pathname === "/perfil" ||
+    pathname.startsWith("/pedidos/")
+  ) return null;
 
   return (
     <>
