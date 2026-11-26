@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Brunch &amp; Co. · No se pudo iniciar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --espresso: #391903; --crema: #faf6ef; --mantel: #fffdf9; --filete: #d6c7b4; --tinta: #2b1a10; --tinta-2: #6b584a; --brasa: #c62f1a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: var(--crema); color: var(--tinta);
+    font-family: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { width: min(640px, 100%); background: var(--mantel); border: 1px solid var(--filete); }
+  header { background: var(--espresso); color: var(--crema); padding: 18px 24px; }
+  header p { margin: 0 0 4px; font-size: 13px; letter-spacing: .04em; opacity: .8; }
+  h1 { margin: 0; font-size: 24px; }
+  section { padding: 20px 24px; }
+  h2 { margin: 0 0 8px; font-size: 14px; color: var(--tinta-2); }
+  .detalle { margin: 0; padding: 12px; border-left: 4px solid var(--brasa); background: var(--crema);
+    font-family: Consolas, monospace; font-size: 14px; white-space: pre-wrap; word-break: break-word; user-select: text; }
+  ol { margin: 0; padding-left: 22px; line-height: 1.6; }
+  code { background: var(--crema); border: 1px solid var(--filete); padding: 1px 5px; font-size: .92em; user-select: text; word-break: break-all; }
+  footer { padding: 14px 24px; border-top: 1px solid var(--filete); color: var(--tinta-2); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header><p>Brunch &amp; Co. · Personal</p><h1 id="titulo">No se pudo iniciar</h1></header>
+  <section><h2>Qué pasó</h2><p class="detalle" id="detalle"></p></section>
+  <section id="bloque-consejos" hidden><h2>Qué puedes hacer</h2><ol id="consejos"></ol></section>
+  <footer>Corrige el problema y vuelve a abrir el programa.</footer>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  document.getElementById("titulo").textContent = params.get("titulo") || "No se pudo iniciar";
+  document.getElementById("detalle").textContent = params.get("detalle") || "";
+  let consejos = [];
+  try { consejos = JSON.parse(params.get("consejos") || "[]"); } catch { consejos = []; }
+  const lista = document.getElementById("consejos");
+  // Lo que va entre `comillas invertidas` se muestra como código; todo con textContent, sin HTML.
+  for (const consejo of consejos) {
+    const li = document.createElement("li");
+    for (const trozo of String(consejo).split(/(`[^`]+`)/g)) {
+      if (!trozo) continue;
+      if (trozo.startsWith("`") && trozo.endsWith("`") && trozo.length > 2) {
+        const c = document.createElement("code");
+        c.textContent = trozo.slice(1, -1);
+        li.appendChild(c);
+      } else li.appendChild(document.createTextNode(trozo));
+    }
+    lista.appendChild(li);
+  }
+  if (consejos.length) document.getElementById("bloque-consejos").hidden = false;
+</script>
+</body>
+</html>

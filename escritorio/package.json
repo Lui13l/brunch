@@ -1,0 +1,20 @@
+{
+  "name": "brunch-escritorio",
+  "version": "1.0.0",
+  "private": true,
+  "productName": "Brunch & Co. · Personal",
+  "description": "Ventana de escritorio de la app del personal (comandas, cocina y caja)",
+  "type": "module",
+  "main": "main.js",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node compilar.js && node lanzar.js",
+    "abrir": "node lanzar.js",
+    "compilar": "node compilar.js"
+  },
+  "devDependencies": {
+    "electron": "^37.10.3"
+  }
+}

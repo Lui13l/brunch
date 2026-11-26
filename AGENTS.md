@@ -1,6 +1,6 @@
 # Contexto para asistentes de código
 
-Este archivo es para asistentes de IA (Claude Code, Codex, Cursor, Copilot, Gemini…) que trabajen en este repo. Las personas deben empezar por el [README.md](README.md).
+Este archivo es para asistentes de IA (Claude Code, Codex, Cursor, Copilot, Gemini…) que trabajen en este repo. Las personas deben empezar por el [README.md](README.md); la guía de operación (montarlo en el restaurante, Docker, problemas comunes) es el [MANUAL.md](MANUAL.md).
 
 ## Trabajo en curso
 
@@ -15,6 +15,7 @@ Brunch & Co. es la web de un restaurante de brunch en Neiva (Colombia). Es un pr
 | [backend/](backend/) | API REST y WebSocket | Node ≥ 20.19, Express 5, Mongoose 9, zod, ws, JWT | 3000 |
 | [frontend/](frontend/) | Web de clientes y panel de admin (`/admin`) | React 19, Vite 8, Bulma, GSAP, lucide-react | 5173 |
 | [personal/](personal/) | App del personal: mesero, cocina y administración | React 19, Vite 6, Tailwind 4 | 5174 |
+| [escritorio/](escritorio/) | Ventana de escritorio que abre la app del personal con su propio servidor | Electron 37, ES modules | 8080 |
 
 No hay TypeScript. Todo es JavaScript (CommonJS en el backend y ES modules en los frontends).
 
@@ -84,7 +85,7 @@ La lista completa de endpoints está en [backend/README.md](backend/README.md). 
 
 **Despliegue:** web y app del personal en Vercel (`vercel.json` en cada carpeta, Root Directory `frontend` o `personal`); backend en Render con [render.yaml](render.yaml), una sola instancia por el WebSocket. Los pasos están en [DESPLIEGUE.md](DESPLIEGUE.md).
 
-**Docker:** `docker compose up --build` en la raíz levanta las tres apps ([docker-compose.yml](docker-compose.yml)). El backend lee `backend/.env`; la web y la app del personal se compilan y las sirve nginx (`nginx.conf` en cada carpeta), que pasa `/api` y `/ws` al backend. No hay MongoDB en contenedor: se usa Atlas. En el `nginx.conf`, el respaldo de rutas es `try_files $uri /index.html` sin `$uri/`, porque `/menu` chocaría con `public/menu/`.
+**Docker:** `docker compose up --build` en la raíz levanta las tres apps ([docker-compose.yml](docker-compose.yml)). El backend lee `backend/.env`; la web y la app del personal se compilan y las sirve nginx (`nginx.conf` en cada carpeta), que pasa `/api` y `/ws` al backend. No hay MongoDB en contenedor: se usa Atlas. En el `nginx.conf`, el respaldo de rutas es `try_files $uri /index.html` sin `$uri/`, porque `/menu` chocaría con `public/menu/`. El perfil `salon` (`docker compose --profile salon up --build salon`) empaqueta el servidor de la app de escritorio: backend más la app del personal compilada, en un solo contenedor en el puerto 8080 ([escritorio/Dockerfile](escritorio/Dockerfile), contexto en la raíz). Es aparte de `backend`: dos backends no comparten tiempo real.
 
 ## Frontend (web de clientes)
 
@@ -125,6 +126,17 @@ La lista completa de endpoints está en [backend/README.md](backend/README.md). 
 - **Hover y cursor:** se definen una vez en `index.css`: todo lo pulsable lleva la mano y, al pasar el mouse, un velo del color de su texto. Sin aros, sombras ni saltos; `data-sin-hover` lo apaga.
 - **ESLint** no ve el uso de un componente desestructurado en un `map` (`({ Icono }) => <Icono />`): usa `opcion.Icono`.
 - **Código de cierre del WebSocket:** con 4401 (la sesión ya no vale) o 4403 (cambió el rol), la app no reconecta y pide volver a entrar.
+
+## App de escritorio
+
+[escritorio/](escritorio/) abre la app del personal en una ventana de Electron. No toca `npm run dev` ni los despliegues.
+
+- **Cómo funciona:** `arranque.js` carga el backend desde `../backend` (con su `mongoose`), se conecta a la base, adjunta el WebSocket y escucha en `0.0.0.0:8080`. La ventana carga `http://127.0.0.1:8080`. No usa `config/database.js` porque hace `process.exit(1)`.
+- **`STATIC_DIR` y [interfaz.js](backend/src/interfaz.js):** solo en este modo, `app.js` monta antes del helmet de la API la interfaz compilada, con su propia CSP (estilos en línea y Google Fonts) y respaldo de SPA fuera de `/api`. Sin `STATIC_DIR` no cambia nada.
+- **Interfaz compilada:** `npm run compilar` en `escritorio/` la deja en `escritorio/interfaz/` (ignorada por git) con `VITE_BACKEND_URL` vacío, para no tocar `personal/dist`.
+- **Configuración:** `config.env` en la carpeta de datos de Electron (`%APPDATA%\Brunch & Co. · Personal\`); la primera vez hereda `backend/.env`. No siembra datos: la base es compartida.
+- **`COMANDAS_URL`:** si se llena, la ventana abre esa dirección (por ejemplo la de Vercel) y no levanta servidor. El tiempo real no cruza entre este servidor y el de Render.
+- Todavía no hay instalador: solo corre desde el repositorio.
 
 ## Navegar el código con CodeGraph
 

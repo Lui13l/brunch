@@ -18,3 +18,6 @@ dump.rdb
 
 # Índice local de CodeGraph (cada computador genera el suyo)
 .codegraph/
+
+# App de escritorio: la interfaz compilada de personal/ (se genera con npm run compilar)
+escritorio/interfaz/

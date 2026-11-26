@@ -5,6 +5,13 @@
 #   docker compose up --build
 #
 # Web en http://localhost:5173, app del personal en http://localhost:5174.
+#
+#   docker compose --profile salon up --build salon
+#
+# Modo "salón" (el servidor de la app de escritorio): un solo contenedor con el
+# backend y la app del personal en http://localhost:8080, abierto a la red local
+# para los celulares de los meseros. No arranca con el comando de arriba. No lo
+# corras junto con `backend`: serían dos backends y su tiempo real no se cruza.
 services:
   backend:
     build: ./backend
@@ -41,4 +48,26 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    restart: unless-stopped
+
+  # Un solo contenedor: backend + app del personal en el mismo puerto (ver
+  # escritorio/Dockerfile). Solo con --profile salon, para no cambiar el
+  # `docker compose up` normal. Sin proxy delante, así que no lleva TRUST_PROXY.
+  salon:
+    profiles: ["salon"]
+    build:
+      context: .
+      dockerfile: escritorio/Dockerfile
+    env_file: ./backend/.env
+    environment:
+      PORT: "8080"
+      # El WebSocket compara el Origin con esta lista; pisan lo que diga
+      # backend/.env. Para entrar desde los celulares, pon la dirección del PC
+      # en SALON_ORIGENES (en un .env de la raíz o en la terminal), por ejemplo:
+      #   SALON_ORIGENES=http://localhost:8080,http://192.168.1.50:8080
+      CORS_ORIGIN: ${SALON_ORIGENES:-http://localhost:8080,http://127.0.0.1:8080}
+      WS_ORIGINS: ${SALON_ORIGENES:-http://localhost:8080,http://127.0.0.1:8080}
+    # En todas las interfaces a propósito: los celulares entran por el WiFi.
+    ports:
+      - "8080:8080"
     restart: unless-stopped

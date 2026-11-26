@@ -2,11 +2,14 @@
 
 Web de un restaurante de brunch: menú, carrito y pedidos a domicilio, reservas de mesa y un asistente virtual.
 
+¿Vas a montarlo en el restaurante? Lee el [MANUAL.md](MANUAL.md).
+
 | Carpeta | Qué es |
 |---|---|
 | [backend/](backend/) | API REST con Express + MongoDB. Ver [backend/README.md](backend/README.md) para los endpoints |
 | [frontend/](frontend/) | Web de clientes y panel de admin. React + Vite + Bulma + GSAP. Los colores, fuentes y botones compartidos están en [src/index.css](frontend/src/index.css) |
 | [personal/](personal/) | App del personal (mesero, cocina y administración): comandas, caja, inventario. React + Vite + Tailwind |
+| [escritorio/](escritorio/) | Ventana de escritorio (Electron) que abre la app del personal. Ver [escritorio/README.md](escritorio/README.md) |
 
 ## Cómo ejecutarlo
 
@@ -56,7 +59,20 @@ docker compose down           # para apagarlas
 - Cada app web se compila y la sirve nginx, que pasa `/api` (y `/ws` en la app del personal) al backend. Por eso no hacen falta `frontend/.env` ni `personal/.env`.
 - Las variables `VITE_*` quedan escritas al compilar: si cambias una, vuelve a correr con `--build`. Para el login con Google, define `VITE_GOOGLE_CLIENT_ID` en tu terminal o en un `.env` en la raíz del repo antes de compilar.
 - `CORS_ORIGIN` y `TRUST_PROXY` los fija [docker-compose.yml](docker-compose.yml); lo demás sale de `backend/.env`.
+- `docker compose --profile salon up --build salon` levanta solo el servidor de la app de escritorio (backend y app del personal en :8080); ver [escritorio/README.md](escritorio/README.md).
 - Es para correr el proyecto, no para programar: no recarga al guardar. Para desarrollar usa `npm run dev`.
+
+### App de escritorio (opcional)
+
+Abre la app del personal en su propia ventana y deja entrar a los meseros por WiFi. Necesita `npm install` en `backend/` y `personal/`. La guía paso a paso (celulares, IP fija, problemas) está en el [MANUAL.md](MANUAL.md).
+
+```bash
+cd escritorio
+npm install
+npm start              # compila la interfaz y abre la ventana (puerto 8080)
+```
+
+La terminal imprime `Para los meseros: http://IP:8080`, que se abre desde el celular en la misma red (ignora las direcciones `172.x`: son de Docker o WSL). Cerrar la ventana apaga el servidor.
 
 ## Pruebas del backend
 
@@ -181,7 +197,7 @@ La dirección, el teléfono y el horario que muestra la web están en [frontend/
 
 ## Asistentes de código
 
-[AGENTS.md](AGENTS.md) tiene el contexto del proyecto para asistentes de IA (Claude Code, Codex, Cursor, Copilot…): arquitectura, convenciones y reglas de la base compartida. Si cambias algo de eso, actualízalo también.
+[AGENTS.md](AGENTS.md) tiene el contexto del proyecto para asistentes de IA (Claude Code, Codex, Cursor, Copilot…): arquitectura, convenciones y reglas de la base compartida. Si cambias algo de eso, actualízalo también. Para montar el sistema en el restaurante, el [MANUAL.md](MANUAL.md) es la guía de operación.
 
 Opcional: [CodeGraph](https://github.com/colbymchenry/codegraph) indexa el código para que el asistente encuentre funciones y llamadas sin leer archivo por archivo. Se instala una vez por computador:
 

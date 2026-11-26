@@ -118,6 +118,19 @@ La persona pidió dejarlo listo para Vercel. La web y la app del personal van en
 - Verificado: lint y build de `personal`, build de `frontend`. Falta que la persona cree las cuentas en Render y Vercel y pruebe en línea.
 - Resend necesita un dominio propio: `*.vercel.app` no sirve. Mientras tanto queda Gmail.
 
+## App de escritorio (2026-11-25, probada en ventana)
+
+Carpeta nueva `escritorio/` (Electron 37, ES modules): abre la app del personal con su propio servidor en el puerto 8080. Detalle en [AGENTS.md](AGENTS.md) y [escritorio/README.md](escritorio/README.md).
+
+- Archivos nuevos: `escritorio/` (`main.js`, `arranque.js`, `lanzar.js`, `compilar.js`, `ventanas/error.html`), `backend/src/interfaz.js` y `backend/tests/interfaz.test.js`. Cambios: `backend/src/app.js` (solo con `STATIC_DIR`) y `.gitignore` (`escritorio/interfaz/`).
+- Verificado sin ventana: el arranque contra un MongoDB en memoria (`/`, `/mesas`, `/api/no-existe`), el fallo de base y el modo `COMANDAS_URL`. Después se abrió en ventana (ver abajo). Falta iniciar sesión dentro de la ventana y probar un celular por WiFi.
+- Sin instalador. El tiempo real no cruza entre este servidor y el de Render.
+- Docker del modo salón: `escritorio/Dockerfile`, `.dockerignore` en la raíz y servicio `salon` (perfil `salon`) en `docker-compose.yml`. Probado el 2026-11-25 sin tocar Atlas: la imagen `brunch-salon` compila; con solo la app Express, `/` y `/mesas` dan el index.html con la CSP de la interfaz, `/assets/…js` da 200 y `/api/no-existe` da 404 JSON; la imagen no lleva ningún `.env`. Falta levantarlo con `backend/.env` y entrar desde un celular (con `SALON_ORIGENES`).
+- Manual: `MANUAL.md` creado (guía de operación para el restaurante) y enlazado desde README y AGENTS.
+- Probada en pantalla real de Windows el 2026-11-25: compila, el servidor sube en 8080, `/` y `/mesas` dan 200, `/api/usuarios/yo` da 401, la IP de la LAN da 200, el WebSocket con origen LAN abre y la ventana se abre ("Personal | Brunch & Co."). Falta probar el login dentro de la ventana.
+- Imágenes Docker de backend, frontend y personal reconstruidas y corriendo el 2026-11-25.
+- La carpeta Brunchidik se borró del disco.
+
 ## Qué sigue
 
 Todo lo que queda necesita a la persona:

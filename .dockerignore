@@ -1,0 +1,19 @@
+# Solo afecta a las compilaciones cuyo contexto es la raíz (escritorio/Dockerfile).
+# Las de backend/, frontend/ y personal/ usan el .dockerignore de su carpeta.
+# Los secretos llegan por variables del contenedor, nunca dentro de la imagen.
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+escritorio/interfaz
+escritorio/node_modules
+frontend
+backend/tests
+.git
+.claude
+.codegraph
+.playwright-mcp
+**/Dockerfile
+**/.dockerignore
+*.md
